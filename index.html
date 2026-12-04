@@ -7,12 +7,12 @@
 <style>
 :root{
   --bg:#f3f7f2; --card:#ffffff; --ink:#1f2a24; --muted:#5b6a60; --line:#cfdccf;
-  --noun:#2a6f97; --verb:#c2410c; --adv:#6d8b1f; --part:#8b3a8b;
+  --noun:#2a6f97; --verb:#c2410c; --adv:#6d8b1f; --part:#8b3a8b; --adj:#946200;
   --ok:#2e7d32; --bad:#b3261e;
 }
 @media (prefers-color-scheme:dark){
   :root{ --bg:#16201a; --card:#1f2c24; --ink:#eef4ee; --muted:#a6b8aa; --line:#33463a;
-    --noun:#6bb6e0; --verb:#ff9a62; --adv:#b6d65a; --part:#d79ad7; --ok:#7fd48a; --bad:#ff8b82; }
+    --noun:#6bb6e0; --verb:#ff9a62; --adv:#b6d65a; --part:#d79ad7; --adj:#f0c75e; --ok:#7fd48a; --bad:#ff8b82; }
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -35,7 +35,8 @@ section.on{display:block}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opt{font-weight:bold}
 .opt[data-k="n"]{color:var(--noun)} .opt[data-k="v"]{color:var(--verb)}
-.opt[data-k="a"]{color:var(--adv)} .opt[data-k="p"]{color:var(--part)}
+.opt[data-k="a"]{color:var(--adv)} .opt[data-k="p"]{color:var(--part)} .opt[data-k="j"]{color:var(--adj)}
+.opts .opt:last-child:nth-child(odd){grid-column:1/-1}
 .opt.right{background:var(--ok);color:#fff;border-color:var(--ok)}
 .opt.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
 .msg{min-height:3.2em;margin:14px 0 6px}
@@ -53,7 +54,7 @@ section.on{display:block}
 <body>
 <main>
 <h1>Части речи</h1>
-<p class="sub">Напомним, чем отличаются существительное, глагол, наречие и причастие, и поиграем.</p>
+<p class="sub">Напомним, чем отличаются существительное, прилагательное, глагол, наречие и причастие, и поиграем.</p>
 
 <nav role="tablist">
   <button role="tab" aria-selected="true" data-t="rem">Напоминалка</button>
@@ -66,6 +67,9 @@ section.on{display:block}
   <div class="pos" style="--c:var(--noun)"><h2>Существительное</h2>
     <p class="q">Кто? Что?</p><p>Называет предмет, живое существо или явление. Изменяется по падежам и числам.</p>
     <p>кот, дом, река, радость</p></div>
+  <div class="pos" style="--c:var(--adj)"><h2>Прилагательное</h2>
+    <p class="q">Какой? Какая? Какое? Какие?</p><p>Называет признак предмета. Изменяется по родам, числам и падежам и согласуется с существительным.</p>
+    <p>красный мяч, высокая ёлка, тёплое лето</p></div>
   <div class="pos" style="--c:var(--verb)"><h2>Глагол</h2>
     <p class="q">Что делать? Что сделать?</p><p>Называет действие. Изменяется по временам и лицам.</p>
     <p>бежит, читать, нарисовал, спим</p></div>
@@ -73,8 +77,9 @@ section.on{display:block}
     <p class="q">Как? Где? Когда? Куда?</p><p>Уточняет действие. <b>Не изменяется</b> и обычно стоит рядом с глаголом.</p>
     <p>быстро, здесь, завтра, вниз</p></div>
   <div class="pos" style="--c:var(--part)"><h2>Причастие</h2>
-    <p class="q">Какой? Что делающий? Что сделавший?</p><p>Описывает предмет по действию. <b>Изменяется</b>, как прилагательное, и образовано от глагола.</p>
+    <p class="q">Что делающий? Что сделавший? (а ещё какой?)</p><p>Описывает предмет по действию. <b>Изменяется</b>, как прилагательное, и образовано от глагола.</p>
     <p>спящий кот, упавший лист, написанное письмо</p></div>
+  <p class="hint">Прилагательное называет просто признак (<b>красный</b> мяч), а причастие ещё и действие (<b>упавший</b> мяч — тот, что упал).</p>
   <p class="hint">Совет: наречие не меняет окончание, а причастие меняет: спит <b>тихо</b>, но <b>спящий</b> кот, <b>спящая</b> кошка.</p>
 </section>
 
@@ -84,6 +89,7 @@ section.on{display:block}
     <div class="word" id="w1"></div>
     <div class="opts">
       <button class="opt" data-k="n">Существительное</button>
+      <button class="opt" data-k="j">Прилагательное</button>
       <button class="opt" data-k="v">Глагол</button>
       <button class="opt" data-k="a">Наречие</button>
       <button class="opt" data-k="p">Причастие</button>
@@ -107,28 +113,37 @@ section.on{display:block}
   <div class="panel">
     <p class="score" id="s3"></p>
     <div class="word" id="w3"></div>
-    <div class="opts" id="o3">
-      <button class="opt" data-k="n">Кто? Что?</button>
-      <button class="opt" data-k="v">Что делать? Что сделать?</button>
-      <button class="opt" data-k="a">Как? Где? Когда? Куда?</button>
-      <button class="opt" data-k="p">Какой? Что делающий?</button>
-    </div>
+    <div class="opts" id="o3"></div>
     <p class="msg" id="m3" aria-live="polite"></p>
     <button class="next" id="n3" hidden>Дальше</button>
   </div>
 </section>
+<p class="hint">Слова и предложения не повторяются, пока не закончится запас (хватит примерно на 10 игр подряд). Прогресс хранится в этом браузере.</p>
+<p><button class="next" id="reset" type="button">Начать со слов заново</button></p>
 </main>
 
 <script>
-var NAMES={n:"существительное",v:"глагол",a:"наречие",p:"причастие"};
-var TASKNAMES={n:"существительное",v:"глагол",a:"наречие",p:"причастие"};
+var NAMES={n:"существительное",j:"прилагательное",v:"глагол",a:"наречие",p:"причастие"};
+var TASKNAMES={n:"существительное",j:"прилагательное",v:"глагол",a:"наречие",p:"причастие"};
 var WORDS={
- n:["кот","дом","река","школа","книга","окно","мяч","радость"],
- v:["бежит","читать","рисует","спит","пойдём","прыгает","думал","смеются"],
- a:["быстро","здесь","завтра","вниз","весело","далеко","домой","громко"],
- p:["спящий","упавший","написанное","цветущий","бегущий","нарисованный","прочитанная","тающий"]
+ n:["кот","дом","река","школа","книга","окно","мяч","радость","стол","лес","птица","берег","облако","ручей","яблоко","портфель","дерево","поле","ночь","дружба","зима","учитель","корабль","гора","цветок","собака","лампа","тетрадь","море","звезда","картина","мост","ветер","площадь","песня","город","рыба","гроза","чашка","конфета"],
+ j:["красный","высокий","весёлый","тёплый","зелёный","маленький","добрый","яркий","холодный","широкий","глубокий","синий","тихий","сильный","мягкий","лёгкий","тяжёлый","старый","новый","острый","прозрачный","солнечный","пушистый","горячий","узкий","смелый","чистый","грязный","сладкий","горький","круглый","длинный","короткий","пустой","светлый","тёмный","душистый","румяный","дружный","золотой"],
+ v:["бежит","читать","рисует","спит","пойдём","прыгает","думал","смеются","пишет","плывёт","летит","растёт","играют","строить","считал","поёт","смотрит","ждать","открыл","закрыла","нашли","учится","мечтает","гуляли","рассказать","танцует","поймал","решает","стоит","лежит","сидел","шагает","дышит","помогаем","слушать","купить","готовит","зовёт","несёт","падает"],
+ a:["быстро","здесь","завтра","вниз","весело","далеко","домой","громко","тихо","сегодня","вчера","там","вверх","рядом","медленно","повсюду","снаружи","вперёд","назад","дружно","сейчас","всегда","никогда","часто","редко","высоко","низко","близко","слева","справа","везде","поздно","рано","осторожно","смело","красиво","сюда","туда","отсюда","оттуда"],
+ p:["спящий","упавший","цветущий","бегущий","тающий","плывущий","летящий","растущий","поющий","играющий","горящий","кипящий","падающий","дремлющий","лежащий","сидящий","мечтающий","читающий","пишущий","рисующий","танцующий","говорящий","ждущий","думающий","сверкающий","шумящий","спешащий","идущий","пришедший","ушедший","выросший","прилетевший","проснувшийся","увидевший","нашедший","вернувшийся","исчезнувший","засмеявшийся","прыгающий","улетевший"]
 };
-var HINTS={n:"Можно спросить «кто? что?».",v:"Называет действие.",a:"Отвечает «как? где? когда?» и не изменяется.",p:"Отвечает «какой?» и образовано от глагола."};
+var HINTS={n:"Можно спросить «кто? что?».",j:"Отвечает «какой?», называет признак предмета, но не действие.",v:"Называет действие.",a:"Отвечает «как? где? когда?» и не изменяется.",p:"Отвечает «какой?» и образовано от глагола."};
+var used={};try{used=JSON.parse(localStorage.getItem("pr_used")||"{}")}catch(e){}
+function take(ns,pool,n,key){
+  key=key||function(x){return x};
+  var u=used[ns]||[];
+  var fresh=pool.filter(function(x){return u.indexOf(key(x))<0});
+  if(fresh.length<n){u=[];fresh=pool.slice()}
+  var pick=shuffle(fresh).slice(0,n);
+  used[ns]=u.concat(pick.map(key));
+  try{localStorage.setItem("pr_used",JSON.stringify(used))}catch(e){}
+  return pick;
+}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 
 /* tabs */
@@ -142,7 +157,7 @@ tabs.forEach(function(b){b.onclick=function(){
 var deck1=[],i1=0,ok1=0,done1=false;
 function start1(){
   var all=[];
-  Object.keys(WORDS).forEach(function(k){shuffle(WORDS[k]).slice(0,4).forEach(function(w){all.push({w:w,k:k})})});
+  Object.keys(WORDS).forEach(function(k){take("g1"+k,WORDS[k],4).forEach(function(w){all.push({w:w,k:k})})});
   deck1=shuffle(all);i1=0;ok1=0;show1();
 }
 function show1(){
@@ -178,25 +193,10 @@ document.querySelectorAll("#g1 .opt").forEach(function(b){b.onclick=function(){
 }});
 
 /* game 2: find the word in a sentence */
-var S=[
- {t:"Кот лениво спит на диване.",k:"a",ans:["лениво"]},
- {t:"Мальчик громко засмеялся.",k:"a",ans:["громко"]},
- {t:"Мы завтра пойдём в зоопарк.",k:"a",ans:["завтра"]},
- {t:"Птицы высоко летают над лесом.",k:"a",ans:["высоко"]},
- {t:"Собака лежала рядом.",k:"a",ans:["рядом"]},
- {t:"Я поднял упавший лист.",k:"p",ans:["упавший"]},
- {t:"Под деревом лежал спящий пёс.",k:"p",ans:["спящий"]},
- {t:"Мы любовались цветущим садом.",k:"p",ans:["цветущим"]},
- {t:"Мама прочитала написанное письмо.",k:"p",ans:["написанное"]},
- {t:"Девочка рисует цветок.",k:"v",ans:["рисует"]},
- {t:"Ручей быстро бежит по камням.",k:"v",ans:["бежит"]},
- {t:"Дети играли во дворе.",k:"v",ans:["играли"]},
- {t:"Собака лежала рядом.",k:"n",ans:["Собака"]},
- {t:"Девочка рисует цветок.",k:"n",ans:["Девочка","цветок"]},
- {t:"Дети играли во дворе.",k:"n",ans:["Дети","дворе"]}
-];
+var RAW="n|Кот спит на диване.|кот,диване\nn|Мальчик читает книгу.|мальчик,книгу\nn|В небе плывут облака.|небе,облака\nn|Девочка поливает цветы.|девочка,цветы\nn|Папа купил хлеб.|папа,хлеб\nn|Ветер качает ветки.|ветер,ветки\nn|Учитель раздал тетради.|учитель,тетради\nn|Над озером светит луна.|озером,луна\nn|Птица вьёт гнездо.|птица,гнездо\nn|Дети собирают грибы в лесу.|дети,грибы,лесу\nn|Корабль плывёт по морю.|корабль,морю\nn|Бабушка испекла пирог.|бабушка,пирог\nn|Рыбак поймал рыбу.|рыбак,рыбу\nn|На столе стоит ваза.|столе,ваза\nn|Художник рисует картину.|художник,картину\nn|На крышах лежит снег.|крышах,снег\nn|Автобус едет по мосту.|автобус,мосту\nn|Мышка нашла сыр.|мышка,сыр\nn|Дедушка читает газету.|дедушка,газету\nn|Пастух гонит стадо.|пастух,стадо\nj|Красный мяч лежит на траве.|красный\nj|В саду растут высокие деревья.|высокие\nj|Мы пили горячий чай.|горячий\nj|Девочка надела тёплую шапку.|тёплую\nj|Над лесом светило яркое солнце.|яркое\nj|Мама сварила вкусный суп.|вкусный\nj|По небу плыли белые облака.|белые\nj|У бабушки добрые глаза.|добрые\nj|Хитрая лиса обманула ворону.|хитрая\nj|Мы шли по длинной дороге.|длинной\nj|Сегодня дует холодный ветер.|холодный\nj|Малыш съел сладкую конфету.|сладкую\nj|На полке стоят старые книги.|старые\nj|В реке чистая вода.|чистая\nj|Из трубы шёл серый дым.|серый\nj|Он носит синюю куртку.|синюю\nj|Колючий ёж свернулся клубком.|колючий\nj|В поле цветут душистые травы.|душистые\nj|Маленький щенок спит.|маленький\nj|Тихий вечер опустился на город.|тихий\nv|Девочка рисует цветок.|рисует\nv|Ручей быстро бежит по камням.|бежит\nv|Дети играли во дворе.|играли\nv|Птицы улетают на юг.|улетают\nv|Мы пойдём гулять после обеда.|пойдём,гулять\nv|Папа чинит велосипед.|чинит\nv|Ребята строят снежную крепость.|строят\nv|Собака лает на прохожих.|лает\nv|Я люблю читать сказки.|люблю,читать\nv|Солнце встало над лесом.|встало\nv|Бабушка вяжет носки.|вяжет\nv|Мальчик закрыл окно.|закрыл\nv|Мы вчера смотрели фильм.|смотрели\nv|Рыба плывёт в пруду.|плывёт\nv|Учитель объясняет урок.|объясняет\nv|Девочки поют песню.|поют\nv|Гости пришли вовремя.|пришли\nv|Кошка поймала мышь.|поймала\nv|Дождь стучит по крыше.|стучит\nv|Я хочу узнать правду.|хочу,узнать\na|Кот лениво спит на диване.|лениво\na|Мальчик громко засмеялся.|громко\na|Мы завтра пойдём в зоопарк.|завтра\na|Птицы высоко летают над лесом.|высоко\na|Собака лежала рядом.|рядом\na|Девочка тихо вошла в комнату.|тихо\na|Дети дружно запели песню.|дружно\na|Поезд едет быстро.|быстро\na|Мы вчера ходили в театр.|вчера\na|Бабушка всегда печёт пироги.|всегда\na|Ученик внимательно слушает учителя.|внимательно\na|Сегодня мы идём в кино.|сегодня\na|Самолёт летит далеко.|далеко\na|Мальчик осторожно открыл дверь.|осторожно\na|Мы поедем домой.|домой\na|Птица взлетела вверх.|вверх\na|Рыбка плавает внизу.|внизу\na|Лиса смело вошла в лес.|смело\na|Он часто ходит на реку.|часто\na|Мама ласково улыбнулась.|ласково\np|Я поднял упавший лист.|упавший\np|Под деревом лежал спящий пёс.|спящий\np|Мы любовались цветущим садом.|цветущим\np|Мама прочитала написанное письмо.|написанное\np|На небе виден летящий самолёт.|летящий\np|Мы смотрели на тающий снег.|тающий\np|Дети увидели бегущего оленя.|бегущего\np|Из трубы идёт поднимающийся дым.|поднимающийся\np|Я слышу поющих птиц.|поющих\np|На стене висит нарисованная картина.|нарисованная\np|Мальчик взял прочитанную книгу.|прочитанную\np|Вдали виден горящий костёр.|горящий\np|Девочка гладит дремлющего котёнка.|дремлющего\np|На окне стоит политый цветок.|политый\np|Вокруг лежали опавшие листья.|опавшие\np|Нас встретил улыбающийся дедушка.|улыбающийся\np|Мы нашли потерянный ключ.|потерянный\np|Мы услышали звучащую музыку.|звучащую\np|Туристы любовались сверкающим льдом.|сверкающим\np|Дети смотрели на плывущие облака.|плывущие\np|Папа помог упавшей девочке.|упавшей".split("\n");
+var S=RAW.map(function(r){var a=r.split("|");return {k:a[0],t:a[1],ans:a[2].split(",")}});
 var deck2=[],i2=0,ok2=0,done2=false;
-function start2(){deck2=shuffle(S).slice(0,10);i2=0;ok2=0;show2()}
+function start2(){deck2=take("g2",S,10,function(x){return x.t});i2=0;ok2=0;show2()}
 function show2(){
   var n2=document.getElementById("n2"),box=document.getElementById("sent2");
   box.innerHTML="";
@@ -216,11 +216,11 @@ function show2(){
     b.className="tok";b.type="button";b.textContent=raw;
     b.onclick=function(){
       if(done2)return;done2=true;
-      if(c.ans.indexOf(w)>-1){ok2++;b.classList.add("right");
+      if(c.ans.indexOf(w.toLowerCase())>-1){ok2++;b.classList.add("right");
         document.getElementById("m2").textContent="Верно! "+HINTS[c.k]}
       else{b.classList.add("wrong");
         box.querySelectorAll(".tok").forEach(function(t){
-          if(c.ans.indexOf(t.textContent.replace(/[.,!?]/g,""))>-1)t.classList.add("right")});
+          if(c.ans.indexOf(t.textContent.replace(/[.,!?]/g,"").toLowerCase())>-1)t.classList.add("right")});
         document.getElementById("m2").textContent="Не то слово. Правильный ответ подсвечен. "+HINTS[c.k]}
       document.getElementById("s2").textContent="Предложение "+(i2+1)+" из "+deck2.length+" · верно: "+ok2;
       document.getElementById("n2").hidden=false;document.getElementById("n2").focus();
@@ -228,16 +228,48 @@ function show2(){
     box.appendChild(b);
   });
 }
-/* game 3: pick the question for a word */
-var QS={n:"кто? что?",v:"что делать? что сделать?",a:"как? где? когда? куда?",p:"какой? что делающий?"};
+/* game 3: pick the exact question for the word's form */
+var NOUN_ANIM=["кот","птица","учитель","собака","рыба"];
+var VQ={};"бежит:делает,читать:делать,рисует:делает,спит:делает,пойдём:сделаем,прыгает:делает,думал:делал,смеются:делают,пишет:делает,плывёт:делает,летит:делает,растёт:делает,играют:делают,строить:делать,считал:делал,поёт:делает,смотрит:делает,ждать:делать,открыл:сделал,закрыла:сделала,нашли:сделали,учится:делает,мечтает:делает,гуляли:делали,рассказать:сделать,танцует:делает,поймал:сделал,решает:делает,стоит:делает,лежит:делает,сидел:делал,шагает:делает,дышит:делает,помогаем:делаем,слушать:делать,купить:сделать,готовит:делает,зовёт:делает,несёт:делает,падает:делает".split(",").forEach(function(x){var a=x.split(":");VQ[a[0]]="что "+a[1]+"?"});
+var ADVQ={};"быстро:как,здесь:где,завтра:когда,вниз:куда,весело:как,домой:куда,громко:как,тихо:как,сегодня:когда,вчера:когда,там:где,вверх:куда,рядом:где,медленно:как,повсюду:где,снаружи:где,вперёд:куда,назад:куда,дружно:как,сейчас:когда,всегда:когда,никогда:когда,поздно:когда,рано:когда,осторожно:как,смело:как,красиво:как,слева:где,справа:где,везде:где,сюда:куда,туда:куда,отсюда:откуда,оттуда:откуда".split(",").forEach(function(x){var a=x.split(":");ADVQ[a[0]]=a[1]});
+var PAST_P=["упавший","пришедший","ушедший","выросший","прилетевший","проснувшийся","увидевший","нашедший","вернувшийся","исчезнувший","засмеявшийся","улетевший"];
+var QPOOL={
+ n:["кто?","что?"],
+ j:["какой?","какая?","какое?","какие?"],
+ v:["что делает?","что делают?","что делаем?","что делал?","что делала?","что делали?","что сделал?","что сделала?","что сделали?","что делать?","что сделать?","что сделает?","что сделаем?"],
+ a:["как?","где?","когда?","куда?","откуда?"],
+ p:["что делающий?","что сделавший?","что делающая?","что делающие?","что сделавшая?","что сделавшие?"]
+};
+function qOf(k,w){
+  if(k==="n")return NOUN_ANIM.indexOf(w)>-1?"кто?":"что?";
+  if(k==="j")return "какой?";
+  if(k==="v")return VQ[w];
+  if(k==="a")return ADVQ[w]+"?";
+  return PAST_P.indexOf(w)>-1?"что сделавший?":"что делающий?";
+}
+/* варианты: верный вопрос, один неверный из той же части речи и два вопроса других частей речи */
+function choices3(cur){
+  var same=shuffle(QPOOL[cur.k].filter(function(x){return x!==cur.q}))[0];
+  var others=Object.keys(QPOOL).filter(function(k){return k!==cur.k&&!(cur.k==="p"&&k==="j")});
+  var res=[cur.q,same];
+  shuffle(others).forEach(function(k){
+    if(res.length>=4)return;
+    var q=shuffle(QPOOL[k])[0];
+    if(res.indexOf(q)<0)res.push(q);
+  });
+  return res;
+}
 var deck3=[],i3=0,ok3=0,done3=false;
 function start3(){
   var all=[];
-  Object.keys(WORDS).forEach(function(k){shuffle(WORDS[k]).slice(0,3).forEach(function(w){all.push({w:w,k:k})})});
+  Object.keys(WORDS).forEach(function(k){
+    var pool=k==="a"?Object.keys(ADVQ):WORDS[k];
+    take("g3"+k,pool,3).forEach(function(w){all.push({w:w,k:k,q:qOf(k,w)})})});
   deck3=shuffle(all);i3=0;ok3=0;show3();
 }
 function show3(){
   var n3=document.getElementById("n3"),o3=document.getElementById("o3");
+  o3.innerHTML="";
   if(i3>=deck3.length){
     document.getElementById("w3").textContent="Готово!";
     document.getElementById("m3").textContent="Правильных ответов: "+ok3+" из "+deck3.length+".";
@@ -245,24 +277,28 @@ function show3(){
     o3.style.display="none";n3.hidden=false;n3.textContent="Сыграть ещё раз";
     n3.onclick=function(){o3.style.display="";start3()};return;
   }
-  done3=false;
-  document.getElementById("w3").textContent=deck3[i3].w;
+  done3=false;var cur=deck3[i3];
+  document.getElementById("w3").textContent=cur.w;
   document.getElementById("s3").textContent="Слово "+(i3+1)+" из "+deck3.length+" · верно: "+ok3;
-  document.getElementById("m3").textContent="Какой вопрос можно задать к этому слову?";
+  document.getElementById("m3").textContent="Выбери вопрос, который точно подходит к этому слову.";
   n3.hidden=true;n3.textContent="Дальше";n3.onclick=function(){i3++;show3()};
-  o3.querySelectorAll(".opt").forEach(function(b){b.className="opt"});
+  shuffle(choices3(cur)).forEach(function(q){
+    var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=q;
+    b.onclick=function(){
+      if(done3)return;done3=true;
+      var m=document.getElementById("m3");
+      if(q===cur.q){ok3++;b.classList.add("right");m.textContent="Верно! «"+cur.w+"» — "+NAMES[cur.k]+": "+cur.q}
+      else{b.classList.add("wrong");
+        o3.querySelectorAll(".opt").forEach(function(x){if(x.textContent===cur.q)x.classList.add("right")});
+        m.textContent="«"+cur.w+"» — "+NAMES[cur.k]+". Подходит вопрос: "+cur.q}
+      document.getElementById("s3").textContent="Слово "+(i3+1)+" из "+deck3.length+" · верно: "+ok3;
+      n3.hidden=false;n3.focus();
+    };
+    o3.appendChild(b);
+  });
 }
-document.querySelectorAll("#o3 .opt").forEach(function(b){b.onclick=function(){
-  if(done3||i3>=deck3.length)return;
-  done3=true;var cur=deck3[i3],m=document.getElementById("m3");
-  if(b.dataset.k===cur.k){ok3++;b.classList.add("right");
-    m.textContent="Верно! «"+cur.w+"» — "+NAMES[cur.k]+": "+QS[cur.k]+"."}
-  else{b.classList.add("wrong");
-    document.querySelector('#o3 .opt[data-k="'+cur.k+'"]').classList.add("right");
-    m.textContent="«"+cur.w+"» — "+NAMES[cur.k]+". Вопросы: "+QS[cur.k]+"."}
-  document.getElementById("s3").textContent="Слово "+(i3+1)+" из "+deck3.length+" · верно: "+ok3;
-  document.getElementById("n3").hidden=false;document.getElementById("n3").focus();
-}});
+document.getElementById("reset").onclick=function(){used={};try{localStorage.removeItem("pr_used")}catch(e){}
+  document.querySelectorAll(".opts").forEach(function(o){o.style.display=""});start1();start2();start3()};
 start1();start2();start3();
 </script>
 </body>
