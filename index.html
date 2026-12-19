@@ -559,7 +559,7 @@ function stat5(){document.getElementById("s5").textContent="Время: "+t5+" �
 function round5(){
   var k;do{k=ORDER[Math.floor(Math.random()*ORDER.length)]}while(k===prev5);
   prev5=k;target5=k;found5=0;lock5=false;
-  need5=1+Math.floor(Math.random()*4);
+  var rn=Math.random();need5=rn<0.05?1:rn<0.35?2:rn<0.70?3:4;
   var items=take("g5"+k,WORDS[k],need5).map(function(w){return {w:w,k:k}});
   var others=shuffle(ORDER.filter(function(x){return x!==k}));
   for(var q=0;q<9-need5;q++){
