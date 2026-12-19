@@ -51,12 +51,21 @@ section.on{display:block}
 .grid5{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
 .grid5 .opt{overflow-wrap:anywhere}
 .opt:disabled{cursor:default}
-.field6{position:relative;height:230px;border:2px dashed var(--line);border-radius:14px;overflow:hidden;margin:10px 0 14px;background:var(--bg)}
+.snd{font:inherit;font-size:.9rem;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:4px 12px;margin:0}
+.field6{position:relative;height:340px;border:2px dashed var(--line);border-radius:14px;overflow:hidden;margin:10px 0 14px;background:var(--bg)}
 .fall{position:absolute;top:0;transform:translateX(-50%);padding:6px 16px;border-radius:12px;background:var(--card);border:2px solid var(--ink);font-size:1.6rem;font-weight:bold;white-space:nowrap}
 .fall.right{background:var(--ok);color:#fff;border-color:var(--ok)}
 .fall.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+@media (max-width:480px){.field6{height:300px}}
 .grid6{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .grid6 .opt{padding:10px 8px;font-size:.95rem}
+main.wide{max-width:1120px}
+.lay6{display:grid;grid-template-columns:1fr;gap:14px}
+.pg6{order:-1}
+.pos.mini{padding:8px 12px;font-size:.92rem;line-height:1.4}
+.pos.mini h2{font-size:1.05rem}
+.pos.mini p{margin:2px 0}
+@media (min-width:980px){.lay6{grid-template-columns:250px minmax(0,1fr) 250px;align-items:start}.pg6{order:0}}
 @media (max-width:480px){.opts{grid-template-columns:1fr}.word{font-size:2rem}.sent{font-size:1.3rem}}
 </style>
 </head>
@@ -64,6 +73,8 @@ section.on{display:block}
 <main>
 <h1>Части речи</h1>
 <p class="sub">Напомним, чем отличаются существительное, прилагательное, глагол, наречие, причастие и деепричастие, и поиграем.</p>
+
+<p><button class="snd" id="snd" type="button" aria-pressed="true">🔊 Звук включён</button></p>
 
 <nav role="tablist">
   <button role="tab" aria-selected="true" data-t="rem">Напоминалка</button>
@@ -172,7 +183,17 @@ section.on{display:block}
 </section>
 
 <section id="g6">
-  <div class="panel">
+  <div class="lay6">
+    <aside>
+      <div class="pos mini" style="--c:var(--noun)"><h2>Существительное</h2>
+        <p class="q">Кто? Что?</p><p>Называет предмет или живое существо.</p><p><b>кот, дом, радость</b></p></div>
+      <div class="pos mini" style="--c:var(--adj)"><h2>Прилагательное</h2>
+        <p class="q">Какой? Какая? Какое?</p><p>Называет признак предмета. Стоит рядом с существительным.</p><p><b>красный мяч, тёплое лето</b></p></div>
+      <div class="pos mini" style="--c:var(--verb)"><h2>Глагол</h2>
+        <p class="q">Что делать? Что сделать?</p><p>Называет действие. Изменяется по временам.</p><p><b>бежит, читать, нарисовал</b></p></div>
+      <p class="hint">Совет: сначала задай вопрос к слову, а потом выбирай.</p>
+    </aside>
+  <div class="panel pg6">
     <p class="score" id="s6">Слово падает сверху. Успей нажать на его часть речи, пока оно не упало! У тебя 3 сердца, а каждые 5 верных ответов подряд возвращают сердце.</p>
     <div class="field6" id="f6"><div class="fall" id="fw6" style="display:none"></div></div>
     <div class="grid6" id="o6">
@@ -185,6 +206,16 @@ section.on{display:block}
     </div>
     <p class="msg" id="m6" aria-live="polite"></p>
     <button class="next" id="b6" type="button">Старт</button>
+  </div>
+    <aside>
+      <div class="pos mini" style="--c:var(--adv)"><h2>Наречие</h2>
+        <p class="q">Как? Где? Когда? Куда?</p><p>Показывает, как, где или когда делают. Не изменяется.</p><p><b>быстро, здесь, завтра</b></p></div>
+      <div class="pos mini" style="--c:var(--part)"><h2>Причастие</h2>
+        <p class="q">Что делающий? Что сделавший?</p><p>Признак предмета по действию. Изменяется, как прилагательное.</p><p><b>спящий кот, упавший лист</b></p></div>
+      <div class="pos mini" style="--c:var(--ger)"><h2>Деепричастие</h2>
+        <p class="q">Что делая? Что сделав?</p><p>Второе, добавочное действие. Не изменяется.</p><p><b>читая, прочитав, улыбаясь</b></p></div>
+      <p class="hint">Не изменяется: наречие и деепричастие. Изменяется: причастие.</p>
+    </aside>
   </div>
 </section>
 
@@ -204,6 +235,34 @@ var WORDS={
  d:["читая","играя","бегая","смеясь","думая","рисуя","шагая","глядя","гуляя","говоря","слушая","танцуя","рассказывая","помогая","улыбаясь","наблюдая","мечтая","работая","ожидая","размышляя","прочитав","поиграв","подумав","нарисовав","придя","пообедав","закончив","увидев","услышав","вернувшись","проснувшись","умывшись","открыв","написав","решив","собрав","поймав","вымыв","найдя","упав"]
 };
 var HINTS={d:"Не изменяется, отвечает «что делая?» или «что сделав?» и называет добавочное действие.",n:"Можно спросить «кто? что?».",j:"Отвечает «какой?», называет признак предмета, но не действие.",v:"Называет действие.",a:"Отвечает «как? где? когда?» и не изменяется.",p:"Отвечает «какой?» и образовано от глагола."};
+/* звуки */
+var snd=true,actx=null;
+try{snd=localStorage.getItem("pr_snd")!=="0"}catch(e){}
+function initAudio(){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+    if(!actx)actx=new AC();
+    if(actx.state==="suspended")actx.resume();
+    return true;
+  }catch(e){return false}
+}
+function tone(f,t0,d,type,vol){
+  var o=actx.createOscillator(),g=actx.createGain();
+  o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(0.0001,t0);
+  g.gain.exponentialRampToValueAtTime(vol,t0+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+d);
+  o.connect(g);g.connect(actx.destination);o.start(t0);o.stop(t0+d+0.05);
+}
+function sfx(ok){
+  if(!snd||!initAudio())return;
+  try{
+    var t=actx.currentTime;
+    if(ok){tone(660,t,0.12,"sine",0.25);tone(880,t+0.1,0.2,"sine",0.25)}
+    else{tone(220,t,0.18,"triangle",0.3);tone(165,t+0.16,0.28,"triangle",0.3)}
+  }catch(e){}
+}
+document.addEventListener("pointerdown",initAudio);
 var used={};try{used=JSON.parse(localStorage.getItem("pr_used")||"{}")}catch(e){}
 function take(ns,pool,n,key){
   key=key||function(x){return x};
@@ -222,6 +281,7 @@ var tabs=document.querySelectorAll("nav button");
 tabs.forEach(function(b){b.onclick=function(){
   tabs.forEach(function(x){x.setAttribute("aria-selected",x===b)});
   document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id===b.dataset.t)});
+  document.querySelector("main").classList.toggle("wide",b.dataset.t==="g6");
 }});
 
 /* game 1 */
@@ -253,9 +313,9 @@ function show1(){
 document.querySelectorAll("#g1 .opt").forEach(function(b){b.onclick=function(){
   if(done1||i1>=deck1.length)return;
   done1=true;var cur=deck1[i1];
-  if(b.dataset.k===cur.k){ok1++;b.classList.add("right");
+  if(b.dataset.k===cur.k){ok1++;b.classList.add("right");sfx(1);
     document.getElementById("m1").textContent="Верно! "+HINTS[cur.k]}
-  else{b.classList.add("wrong");
+  else{b.classList.add("wrong");sfx(0);
     document.querySelector('#g1 .opt[data-k="'+cur.k+'"]').classList.add("right");
     document.getElementById("m1").textContent="Это "+NAMES[cur.k]+". "+HINTS[cur.k]}
   document.getElementById("s1").textContent="Слово "+(i1+1)+" из "+deck1.length+" · верно: "+ok1;
@@ -287,9 +347,9 @@ function show2(){
     b.className="tok";b.type="button";b.textContent=raw;
     b.onclick=function(){
       if(done2)return;done2=true;
-      if(c.ans.indexOf(w.toLowerCase())>-1){ok2++;b.classList.add("right");
+      if(c.ans.indexOf(w.toLowerCase())>-1){ok2++;b.classList.add("right");sfx(1);
         document.getElementById("m2").textContent="Верно! "+HINTS[c.k]}
-      else{b.classList.add("wrong");
+      else{b.classList.add("wrong");sfx(0);
         box.querySelectorAll(".tok").forEach(function(t){
           if(c.ans.indexOf(t.textContent.replace(/[.,!?]/g,"").toLowerCase())>-1)t.classList.add("right")});
         document.getElementById("m2").textContent="Не то слово. Правильный ответ подсвечен. "+HINTS[c.k]}
@@ -361,8 +421,8 @@ function show3(){
     b.onclick=function(){
       if(done3)return;done3=true;
       var m=document.getElementById("m3");
-      if(q===cur.q){ok3++;b.classList.add("right");m.textContent="Верно! «"+cur.w+"» — "+NAMES[cur.k]+": "+cur.q}
-      else{b.classList.add("wrong");
+      if(q===cur.q){ok3++;b.classList.add("right");sfx(1);m.textContent="Верно! «"+cur.w+"» — "+NAMES[cur.k]+": "+cur.q}
+      else{b.classList.add("wrong");sfx(0);
         o3.querySelectorAll(".opt").forEach(function(x){if(x.textContent===cur.q)x.classList.add("right")});
         m.textContent="«"+cur.w+"» — "+NAMES[cur.k]+". Подходит вопрос: "+cur.q}
       document.getElementById("s3").textContent="Слово "+(i3+1)+" из "+deck3.length+" · верно: "+ok3;
@@ -406,8 +466,8 @@ function show4a(){
       if(done4a)return;done4a=true;
       var m=document.getElementById("m4a");
       var why=cur.t==="f"?"Полная форма отвечает на вопрос «какой?» и описывает предмет.":"Краткая форма отвечает на вопрос «что сделано?» и обычно служит сказуемым.";
-      if(x[0]===cur.t){ok4a++;b.classList.add("right");m.textContent="Верно! "+why}
-      else{b.classList.add("wrong");
+      if(x[0]===cur.t){ok4a++;b.classList.add("right");sfx(1);m.textContent="Верно! "+why}
+      else{b.classList.add("wrong");sfx(0);
         o.querySelectorAll(".opt").forEach(function(y){if(y.textContent===(cur.t==="f"?"Полная":"Краткая"))y.classList.add("right")});
         m.textContent="«"+cur.w+"» — "+(cur.t==="f"?"полная":"краткая")+" форма. "+why}
       document.getElementById("s4a").textContent="Слово "+(i4a+1)+" из "+deck4a.length+" · верно: "+ok4a;
@@ -437,8 +497,8 @@ function show4b(){
     b.onclick=function(){
       if(done4b)return;done4b=true;
       var m=document.getElementById("m4b");
-      if(f===right){ok4b++;b.classList.add("right");m.textContent="Верно! "+cap(cur.noun)+" "+right+"."}
-      else{b.classList.add("wrong");
+      if(f===right){ok4b++;b.classList.add("right");sfx(1);m.textContent="Верно! "+cap(cur.noun)+" "+right+"."}
+      else{b.classList.add("wrong");sfx(0);
         o.querySelectorAll(".opt").forEach(function(y){if(y.textContent===right)y.classList.add("right")});
         m.textContent="Правильно: "+cur.noun+" "+right+". Окончание зависит от рода и числа слова."}
       document.getElementById("s4b").textContent="Предложение "+(i4b+1)+" из "+deck4b.length+" · верно: "+ok4b;
@@ -469,15 +529,15 @@ function round5(){
   var t=document.getElementById("t5");t.textContent="Найди: "+TNAME5[k];t.style.color=TCOL5[k];
   var c=document.getElementById("c5");c.innerHTML="";
   shuffle(items).forEach(function(it){
-    var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=it.w;b.dataset.k=it.k;
+    var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=it.w;b.dataset.pos=it.k;
     b.onclick=function(){
       if(lock5||b.disabled||!run5)return;b.disabled=true;
       var m=document.getElementById("m5");
       if(it.k===target5){
-        b.classList.add("right");score5++;found5++;m.textContent="Верно!";
+        b.classList.add("right");sfx(1);score5++;found5++;m.textContent="Верно!";
         if(found5===3){t5+=4;lock5=true;setTimeout(function(){if(run5)round5()},500)}
       }else{
-        b.classList.add("wrong");t5=Math.max(0,t5-3);
+        b.classList.add("wrong");sfx(0);t5=Math.max(0,t5-3);
         m.textContent="«"+it.w+"» — "+NAMES[it.k]+". Минус 3 секунды.";
         if(t5===0)end5();
       }
@@ -490,7 +550,7 @@ function end5(){
   if(!run5)return;run5=false;lock5=true;clearInterval(tick5);
   if(score5>best5){best5=score5;try{localStorage.setItem("pr_best5",String(best5))}catch(e){}}
   document.querySelectorAll("#c5 .opt").forEach(function(b){
-    if(!b.disabled&&b.dataset.k===target5)b.style.outline="3px solid var(--ok)";
+    if(!b.disabled&&b.dataset.pos===target5)b.style.outline="3px solid var(--ok)";
   });
   document.getElementById("m5").textContent="Время вышло! Найдено слов: "+score5+". Рекорд: "+best5+". Зелёной рамкой отмечены слова, которые ты не успел найти.";
   var bt=document.getElementById("b5");bt.hidden=false;bt.textContent="Сыграть ещё раз";stat5();
@@ -503,7 +563,7 @@ function start5(){
 }
 document.getElementById("b5").onclick=start5;
 /* игра «Падающие слова» */
-var lives6=3,score6=0,best6=0,combo6=0,run6=false,cur6=null,y6=0,dur6=7000,last6=0,wait6=0,raf6=0;
+var lives6=3,score6=0,best6=0,combo6=0,run6=false,cur6=null,y6=0,dur6=9500,last6=0,wait6=0,raf6=0;
 try{best6=parseInt(localStorage.getItem("pr_best6")||"0",10)||0}catch(e){}
 function stat6(){
   var h="";for(var i=0;i<3;i++)h+=i<lives6?"❤️":"🖤";
@@ -531,9 +591,9 @@ function nextWord6(){
 }
 function settle6(ok,chosen){
   var el=document.getElementById("fw6"),m=document.getElementById("m6");
-  el.classList.add(ok?"right":"wrong");
+  el.classList.add(ok?"right":"wrong");sfx(ok);
   if(ok){
-    score6++;combo6++;dur6=Math.max(2800,dur6-150);
+    score6++;combo6++;dur6=Math.max(4000,dur6-150);
     m.textContent="Верно! «"+cur6.w+"» — "+NAMES[cur6.k]+".";
     if(combo6%5===0&&lives6<3){lives6++;m.textContent+=" Серия из 5: сердце вернулось!"}
   }else{
@@ -566,12 +626,22 @@ function end6(){
 }
 function start6(){
   cancelAnimationFrame(raf6);
-  lives6=3;score6=0;combo6=0;dur6=7000;run6=true;bag6=[];lastK6="";
+  lives6=3;score6=0;combo6=0;dur6=9500;run6=true;bag6=[];lastK6="";
   document.getElementById("m6").textContent="";document.getElementById("b6").hidden=true;
   stat6();nextWord6();last6=performance.now();raf6=requestAnimationFrame(loop6);
 }
 document.getElementById("b6").onclick=start6;
 document.querySelectorAll("#o6 .opt").forEach(function(b){b.onclick=function(){answer6(b.dataset.k)}});
+function sndLabel(){
+  var b=document.getElementById("snd");
+  b.textContent=snd?"🔊 Звук включён":"🔇 Звук выключен";
+  b.setAttribute("aria-pressed",snd?"true":"false");
+}
+document.getElementById("snd").onclick=function(){
+  snd=!snd;try{localStorage.setItem("pr_snd",snd?"1":"0")}catch(e){}
+  sndLabel();if(snd)sfx(1);
+};
+sndLabel();
 document.getElementById("reset").onclick=function(){used={};try{localStorage.removeItem("pr_used")}catch(e){}
   document.querySelectorAll(".opts").forEach(function(o){o.style.display=""});start1();start2();start3();start4a();start4b()};
 start1();start2();start3();start4a();start4b();
